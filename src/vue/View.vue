@@ -28,6 +28,7 @@ import { ref, computed, watch } from "vue";
 import { marked } from "marked";
 import type { ToolResult, ToolResultComplete } from "gui-chat-protocol/vue";
 import type { TextResponseData } from "../core/types";
+import { renderMarkdown } from "./renderMarkdown";
 
 const props = defineProps<{
   selectedResult: ToolResultComplete<TextResponseData>;
@@ -83,7 +84,7 @@ const renderedHtml = computed(() => {
     gfm: true, // GitHub Flavored Markdown
   };
 
-  return marked(processedText, markedOptions);
+  return renderMarkdown(processedText, markedOptions);
 });
 
 const speakerLabel = computed(() => {

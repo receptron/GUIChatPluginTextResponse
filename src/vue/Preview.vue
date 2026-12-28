@@ -6,9 +6,9 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { marked } from "marked";
 import type { ToolResultComplete } from "gui-chat-protocol/vue";
 import type { TextResponseData } from "../core/types";
+import { renderMarkdown } from "./renderMarkdown";
 
 const props = defineProps<{
   result: ToolResultComplete<TextResponseData>;
@@ -28,7 +28,7 @@ const textColorClass = computed(() => {
   }
 });
 
-const renderedMarkdown = computed(() => marked(previewText.value, { breaks: true, gfm: true }));
+const renderedMarkdown = computed(() => renderMarkdown(previewText.value, { breaks: true, gfm: true }));
 </script>
 
 <style scoped>
